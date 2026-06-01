@@ -30,29 +30,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         System.out.println("AuthTokenFilter Called");
         try {
             String jwt = parseJwt(request);
-            if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
-                System.out.println("TOKEN THERE: " + jwt);
-                String userId = jwtUtils.getUserIdFromToken(jwt);
+            if (jwt != null) {
+                // Parse JWT once, checking validity and extracting claims
+                Claims claims = jwtUtils.validateAndGetClaims(jwt);
+                if (claims != null) {
+                    System.out.println("TOKEN THERE: " + jwt);
+                    String userId = claims.getSubject();
 
-                Claims claims = jwtUtils.getAllClaims(jwt);
-                @SuppressWarnings("unchecked")
-                List<String> roles = claims.get("roles", List.class);
-                System.out.println("ROLES: " + roles);
-                List<GrantedAuthority> authorities = List.of();
-                if (roles != null) {
-                    authorities = roles
-                            .stream()
-                            .map(role -> (GrantedAuthority) new SimpleGrantedAuthority(role))
-                            .toList();
+                    @SuppressWarnings("unchecked")
+                    List<String> roles = claims.get("roles", List.class);
+                    System.out.println("ROLES: " + roles);
+                    List<GrantedAuthority> authorities = List.of();
+                    if (roles != null) {
+                        authorities = roles
+                                .stream()
+                                .map(role -> (GrantedAuthority) new SimpleGrantedAuthority(role))
+                                .toList();
+                    }
+
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(userId,
+                                    null,
+                                    authorities);
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
-
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(userId,
-                                null,
-                                authorities);
-                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-
             }
         } catch (Exception e) {
             e.printStackTrace();
