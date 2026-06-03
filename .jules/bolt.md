@@ -1,0 +1,3 @@
+## 2024-06-03 - [JPA N+1 Eager Loading on JsonIgnored Fields]
+**Learning:** Default `@ManyToOne` fetch type in JPA is EAGER. When an entity references another entity using `@ManyToOne` and the field is annotated with `@JsonIgnore` (meaning it won't be serialized in the response), failing to specify `fetch = FetchType.LAZY` will cause the ORM to eagerly fetch the association from the database, leading to unnecessary queries (N+1 problem) for data that isn't even returned to the client.
+**Action:** Always explicitly specify `fetch = FetchType.LAZY` on `@ManyToOne` associations, especially when the association is not intended for JSON serialization (`@JsonIgnore`), to prevent wasteful database queries.
