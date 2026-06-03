@@ -25,12 +25,14 @@ public class RecommendationModel {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    // ⚡ Bolt: Added explicit LAZY fetching to prevent N+1 query problem when retrieving recommendations.
+    // By default, @ManyToOne is EAGER.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
