@@ -2,6 +2,7 @@ package com.vaibhao.fitnessmonolith.service;
 
 import com.vaibhao.fitnessmonolith.DTO.Request.ActivityRequestDTO;
 import com.vaibhao.fitnessmonolith.DTO.Response.ActivityResponseDTO;
+import com.vaibhao.fitnessmonolith.exceptions.ResourceNotFoundException;
 import com.vaibhao.fitnessmonolith.model.ActivityModel;
 import com.vaibhao.fitnessmonolith.model.UserModel;
 import com.vaibhao.fitnessmonolith.repository.ActivityRepository;
@@ -23,7 +24,7 @@ public class ActivityService {
     public ActivityResponseDTO tractActivity(ActivityRequestDTO activityRequestDTO) {
 
         UserModel userModel = userRepository.findById(activityRequestDTO.getUserId())
-                .orElseThrow(() -> new RuntimeException("Invalid User" + activityRequestDTO.getUserId() + "User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + activityRequestDTO.getUserId()));
 
         ActivityModel activityModel = ActivityModel.builder()
                 .user(userModel)

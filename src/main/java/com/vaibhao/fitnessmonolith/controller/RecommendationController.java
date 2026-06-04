@@ -1,8 +1,10 @@
 package com.vaibhao.fitnessmonolith.controller;
 
 import com.vaibhao.fitnessmonolith.DTO.Request.RecommendationRequestDTO;
+import com.vaibhao.fitnessmonolith.DTO.Response.ApiResponse;
 import com.vaibhao.fitnessmonolith.model.RecommendationModel;
 import com.vaibhao.fitnessmonolith.service.RecommendationService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,20 +19,20 @@ public class RecommendationController {
     private final RecommendationService recommendationService;
 
     @PostMapping("/generate")
-    public ResponseEntity<RecommendationModel> generateRecommendation(@RequestBody RecommendationRequestDTO recommendationRequestDTO){
-       RecommendationModel recommendationModel = recommendationService.generateRecommendation(recommendationRequestDTO);
-       return ResponseEntity.ok(recommendationModel);
+    public ResponseEntity<ApiResponse<RecommendationModel>> generateRecommendation(@Valid @RequestBody RecommendationRequestDTO recommendationRequestDTO) {
+        RecommendationModel response = recommendationService.generateRecommendation(recommendationRequestDTO);
+        return ResponseEntity.ok(ApiResponse.success(response, "Recommendation generated successfully"));
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<RecommendationModel>> getUserRecommendation(@PathVariable String userId){
-        List<RecommendationModel> recommendationModel = recommendationService.getUserRecommendation(userId);
-        return ResponseEntity.ok(recommendationModel);
+    public ResponseEntity<ApiResponse<List<RecommendationModel>>> getUserRecommendation(@Valid @PathVariable String userId) {
+        List<RecommendationModel> response = recommendationService.getUserRecommendation(userId);
+        return ResponseEntity.ok(ApiResponse.success(response, "User recommendations retrieved successfully"));
     }
 
     @GetMapping("/activity/{activityId}")
-    public ResponseEntity<List<RecommendationModel>> getActivityRecommendation(@PathVariable String activityId){
-        List<RecommendationModel> recommendationModel = recommendationService.getActivityRecommendation(activityId);
-        return ResponseEntity.ok(recommendationModel);
+    public ResponseEntity<ApiResponse<List<RecommendationModel>>> getActivityRecommendation(@Valid @PathVariable String activityId) {
+        List<RecommendationModel> response = recommendationService.getActivityRecommendation(activityId);
+        return ResponseEntity.ok(ApiResponse.success(response, "Activity recommendations retrieved successfully"));
     }
 }
