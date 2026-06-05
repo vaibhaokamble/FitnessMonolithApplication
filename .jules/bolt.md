@@ -1,0 +1,3 @@
+## 2026-06-05 - [@ManyToOne Default FetchType leads to N+1]
+**Learning:** In Spring Boot JPA, `@ManyToOne` fields default to EAGER fetching. If left alone, retrieving an entity with a relation causes the ORM to query for the referenced entity automatically, which results in silent N+1 queries. In this case, `activity` on `RecommendationModel` was `@ManyToOne` and `@JsonIgnore`, meaning it fetched from DB unnecessarily just to be ignored during serialization.
+**Action:** Always specify `fetch = FetchType.LAZY` for `@ManyToOne` relationships, especially when they are `@JsonIgnore`, to prevent silent database overhead.

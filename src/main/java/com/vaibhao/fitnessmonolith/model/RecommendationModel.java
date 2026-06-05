@@ -28,7 +28,9 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    // Bolt Optimization: Prevent silent N+1 queries by changing default EAGER fetch to LAZY,
+    // especially since this field is @JsonIgnore and not needed in typical entity serialization.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
