@@ -1,0 +1,3 @@
+## 2024-05-24 - [Avoid Default EAGER Fetching on `@JsonIgnore` Entities]
+**Learning:** Returning JPA entities directly from controllers can lead to silent N+1 queries. Specifically, `@ManyToOne` fields default to `FetchType.EAGER`. If the field is annotated with `@JsonIgnore`, Jackson ignores it during serialization, hiding the unnecessary database joins from the final JSON payload. The query execution overhead happens invisibly.
+**Action:** Always verify `@ManyToOne` fields use `fetch = FetchType.LAZY` (unless explicitly needed for an open session). Double check all fields with `@JsonIgnore` to ensure they aren't silently loading unused data.
