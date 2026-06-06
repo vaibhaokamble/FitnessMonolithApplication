@@ -1,0 +1,3 @@
+## 2026-06-06 - Default EAGER fetching on @JsonIgnore @ManyToOne fields causes silent N+1 queries
+**Learning:** In JPA, `@ManyToOne` fields use EAGER fetching by default. Even when these fields are marked with `@JsonIgnore` (and thus not included in the API response), the database query will still eagerly fetch them. If an entity is returned from a controller and Jackson serializes it, it ignores the EAGER field, but the query to the database has already been made. If retrieving a list, this causes an N+1 query issue for data that isn't even used.
+**Action:** Always explicitly set `fetch = FetchType.LAZY` on `@ManyToOne` (and `@OneToOne`) associations, particularly when the field is marked with `@JsonIgnore`.
