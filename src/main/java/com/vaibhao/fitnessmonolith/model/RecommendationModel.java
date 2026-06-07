@@ -28,7 +28,8 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    // Bolt: Optimized to FetchType.LAZY to prevent N+1 queries. EAGER is the default for @ManyToOne, but we ignore this field in JSON.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
