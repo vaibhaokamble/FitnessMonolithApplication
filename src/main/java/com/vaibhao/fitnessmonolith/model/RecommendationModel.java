@@ -28,7 +28,13 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    // ⚡ Bolt Performance Optimization:
+    // Changed fetch type from default EAGER to LAZY.
+    // Since this field is annotated with @JsonIgnore and returned directly from controllers,
+    // EAGER fetching causes a silent N+1 query problem where activities are fetched from the database
+    // but never serialized into the JSON response.
+    // Impact: Avoids unnecessary database queries for activities when fetching recommendations.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
