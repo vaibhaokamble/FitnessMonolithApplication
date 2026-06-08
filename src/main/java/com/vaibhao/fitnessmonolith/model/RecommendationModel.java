@@ -28,10 +28,10 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
-    private ActivityModel activity;
+    private ActivityModel activity; // ⚡ Bolt: Prevent N+1 queries by making fetch lazy, as this is ignored in JSON
 
     private String type;
 

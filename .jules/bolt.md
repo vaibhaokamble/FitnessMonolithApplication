@@ -1,0 +1,3 @@
+## 2026-06-08 - [Silent N+1 Query on JsonIgnore Fields]
+**Learning:** Returning JPA entities directly from controllers can lead to silent N+1 queries. If a field like `@ManyToOne` relies on the default `FetchType.EAGER`, Hibernate will issue extra queries to fetch these relations, even if the field has `@JsonIgnore` and is never returned to the client in the JSON response.
+**Action:** When returning entities directly, manually inspect `@ManyToOne` and `@OneToOne` fields to ensure they explicitly use `fetch = FetchType.LAZY`, especially if they are excluded from serialization.
