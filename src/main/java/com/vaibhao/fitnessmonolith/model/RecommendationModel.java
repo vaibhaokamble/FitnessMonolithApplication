@@ -28,7 +28,10 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    // ⚡ Bolt: Use LAZY fetching to prevent silent N+1 queries.
+    // Since this field is @JsonIgnore'd, EAGER fetching (the default for @ManyToOne)
+    // wastes database resources loading data that never reaches the client.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
