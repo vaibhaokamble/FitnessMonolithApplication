@@ -28,7 +28,11 @@ public class RecommendationModel {
     @JsonIgnore
     private UserModel user;
 
-    @ManyToOne
+    // ⚡ Bolt: Use LAZY fetching to prevent N+1 queries.
+    // Entities are returned directly by the controller, but this field
+    // is ignored in the JSON response (@JsonIgnore).
+    // The default FetchType.EAGER fetches unnecessary data.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = true)
     @JsonIgnore
     private ActivityModel activity;
