@@ -1,0 +1,3 @@
+## 2026-06-04 - [Avoid N+1 queries from EAGER mapped properties annotated with @JsonIgnore]
+**Learning:** Returning JPA entities directly from the controller can trigger an N+1 query issue for EAGER fields. This is particularly problematic and silent when the field is annotated with `@JsonIgnore`, since Jackson doesn't process the field, making the fetched data useless, while the database query still runs.
+**Action:** Always verify default EAGER associations (like `@ManyToOne` and `@OneToOne`) on entities being directly serialized by Jackson, particularly those ignored using `@JsonIgnore`. Apply `FetchType.LAZY` to avoid hidden performance penalties.
