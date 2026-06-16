@@ -1,0 +1,3 @@
+## 2026-06-02 - Default ManyToOne Fetch Strategy Causes N+1 Queries
+**Learning:** In Spring Boot JPA, `@ManyToOne` and `@OneToOne` annotations default to `FetchType.EAGER`. In `RecommendationModel`, the `activity` field used the default EAGER fetch. Querying a list of recommendations via `findByUserId` triggered an N+1 query bottleneck, sending an additional SELECT to the database for every associated activity, which hurts read performance significantly as data grows.
+**Action:** Always explicitly specify `fetch = FetchType.LAZY` on `@ManyToOne` and `@OneToOne` associations to avoid implicit N+1 queries. Only use EAGER if strictly required by the use case and proven to be faster.
