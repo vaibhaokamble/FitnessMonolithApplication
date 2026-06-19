@@ -1,0 +1,3 @@
+## 2024-05-18 - Redundant JWT Parsing Anti-Pattern
+**Learning:** Found a severe performance bottleneck where the application was parsing and cryptographically verifying the same JWT token three separate times per authenticated request (in `validateJwtToken`, `getUserIdFromToken`, and `getAllClaims`). Cryptographic HMAC verification is CPU-intensive and doing it repeatedly per request is highly inefficient.
+**Action:** Always parse the JWT once per request, returning the parsed `Claims` object (handling exceptions for invalid tokens). Then extract all needed properties (like subject/userId and custom claims like roles) from that single `Claims` object.

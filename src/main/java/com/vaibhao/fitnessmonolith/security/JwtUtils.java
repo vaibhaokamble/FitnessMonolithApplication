@@ -47,6 +47,17 @@ public class JwtUtils {
         }
     }
 
+    public Claims validateAndGetClaims(String jwtToken) {
+        try {
+            return Jwts.parser().verifyWith((SecretKey) key())
+                    .build().parseSignedClaims(jwtToken)
+                    .getPayload();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     private Key key() {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }
